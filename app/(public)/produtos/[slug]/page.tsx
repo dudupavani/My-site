@@ -28,7 +28,7 @@ export default async function ProductPage(props: ProductRouteProps) {
             href="/#produtos"
             className="inline-flex items-center gap-2 py-1 font-medium text-[#f6f2e9] hover:underline"
           >
-            <ArrowLeft aria-hidden="true" size={18} /> Todos os produtos
+            <ArrowLeft aria-hidden="true" size={18} /> Voltar à página inicial
           </Link>
         </div>
       </nav>
