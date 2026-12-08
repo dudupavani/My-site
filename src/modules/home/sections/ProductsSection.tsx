@@ -38,34 +38,31 @@ export function ProductsSection() {
             id="products-title"
             className="max-w-xl text-5xl font-light tracking-[-0.055em] md:text-7xl"
           >
-            Produtos que criei<span className="text-[#b29c72]">.</span>
+            Produtos que construí<span className="text-[#b29c72]">.</span>
           </h2>
           <p className="max-w-xs text-base leading-relaxed text-[#c6c4b9]">
-            Conheça as ferramentas que desenvolvi para pequenos negócios e equipes de transporte.
+            Projetos autorais em fotografia, conteúdo e operações.
           </p>
         </div>
-        <div className="grid items-start gap-x-12 gap-y-14 md:grid-cols-2">
-          {products.map((product, index) => (
+        <div className="divide-y divide-[#49463e] border-y border-[#49463e]">
+          {products.map((product) => (
             <Link
               key={product.slug}
               href={"/produtos/" + product.slug}
               scroll={false}
               onClick={() => track("product_open", product.slug)}
-              className={
-                "group block rounded-sm outline-offset-8 focus-visible:outline-2 focus-visible:outline-[#cabb95] " +
-                (index % 2 ? "md:translate-y-10" : "")
-              }
+              className="group grid items-center gap-x-8 gap-y-2 py-6 focus-visible:outline-2 focus-visible:outline-[#cabb95] sm:grid-cols-[minmax(10rem,1fr)_2fr]"
             >
-              <div className="relative aspect-[16/10] overflow-hidden bg-[#2d2d28]">
+              <div className="relative aspect-[16/9] overflow-hidden bg-[#2d2d28] sm:row-span-2">
                 <Image
                   src={product.image}
                   alt={product.alt}
                   fill
-                  sizes="(min-width: 1280px) 552px, (min-width: 768px) 45vw, 100vw"
+                  sizes="(min-width: 1280px) 365px, (min-width: 640px) 33vw, 100vw"
                   className="object-cover motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-[1.025]"
                 />
               </div>
-              <div className="mt-5 flex items-center justify-between gap-4">
+              <div className="mt-3 flex items-center sm:mt-0 justify-between gap-4">
                 <div>
                   <p className="text-sm font-medium text-[#ccba94]">{product.audience}</p>
                   <h3 className="mt-2 text-3xl tracking-[-0.04em] sm:text-4xl">{product.name}</h3>
@@ -75,9 +72,7 @@ export function ProductsSection() {
                   className="size-11 shrink-0 rounded-full border border-[#746e60] p-2.5 group-hover:bg-[#34342d]"
                 />
               </div>
-              <p className="mt-3 max-w-lg text-lg leading-relaxed text-[#c6c4b9]">
-                {product.promise}
-              </p>
+              <p className="max-w-lg text-lg leading-relaxed text-[#c6c4b9]">{product.promise}</p>
             </Link>
           ))}
         </div>

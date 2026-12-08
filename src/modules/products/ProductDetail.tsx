@@ -1,11 +1,7 @@
-"use client";
-
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import type { products } from "./catalog";
+import type { Product } from "./catalog";
 import styles from "./ProductDetail.module.css";
-
-type Product = (typeof products)[number];
 
 const demonstrations = {
   pomake: [
@@ -59,81 +55,70 @@ const demonstrations = {
   { file: string; width: number; height: number; alt: string; caption: string }[]
 >;
 
-function CommercialLink({ product, placement }: { product: Product; placement: string }) {
-  const destination = new URL(product.url);
-  destination.searchParams.set("utm_source", "eduardo_pavani");
-  destination.searchParams.set("utm_medium", "referral");
-  destination.searchParams.set("utm_campaign", "vitrine_produtos");
-  destination.searchParams.set("utm_content", product.slug);
-
-  function trackClick() {
-    const analytics = window as Window & { dataLayer?: Record<string, unknown>[] };
-    (analytics.dataLayer ??= []).push({
-      event: "product_cta_click",
-      product_slug: product.slug,
-      placement,
-      destination_host: destination.hostname,
-    });
-  }
-
-  return (
-    <a href={destination.href} onClick={trackClick} className={styles.cta}>
-      {product.cta}
-      <ArrowUpRight size={18} aria-hidden="true" />
-    </a>
-  );
-}
-
 export function ProductDetail({ product }: { product: Product }) {
+  const proof = demonstrations[product.slug];
   return (
-    <article className={styles.detail}>
-      <header className={styles.hero}>
-        <div>
+    <main className={styles.detail}>
+      <article>
+        <header className={styles.hero}>
           <p className={styles.audience}>{product.audience}</p>
           <h1>{product.name}</h1>
           <p className={styles.promise}>{product.promise}</p>
-          <CommercialLink product={product} placement="detail_hero" />
-        </div>
-        <div className={styles.media} data-product={product.slug}>
+        </header>
+        <div className={styles.cover} data-product={product.slug}>
           <Image
             src={product.image}
             alt={product.alt}
-            width={1200}
-            height={850}
-            sizes="(min-width: 900px) 50vw, 100vw"
+            fill
+            sizes="(min-width: 1200px) 1120px, 100vw"
             loading="eager"
           />
         </div>
-      </header>
-      <section className={styles.workflow} aria-label="Como funciona">
-        <div className={styles.introduction}>
+        <section className={styles.section}>
+          <h2>O produto</h2>
+          <div>
+            <p>{product.description}</p>
+            <h3>Onde gera valor</h3>
+            <p>{product.value}</p>
+          </div>
+        </section>
+        <section className={styles.section}>
           <h2>Como funciona</h2>
-          <p>{product.description}</p>
-        </div>
-        <ol className={styles.steps}>
-          {product.steps.map((step) => (
-            <li key={step.title}>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </li>
-          ))}
-        </ol>
-        <div className={styles.proof}>
-          {demonstrations[product.slug].map((demo) => (
+          <ol className={styles.steps}>
+            {product.steps.map((step) => (
+              <li key={step.title}>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+        <div className={styles.proof} data-pair={proof.length > 1}>
+          {proof.map((demo) => (
             <figure key={demo.file}>
               <Image
                 src={`/images/vitrine/detalhes/${demo.file}.webp`}
                 alt={demo.alt}
                 width={demo.width}
                 height={demo.height}
-                sizes="(min-width: 900px) 60vw, 100vw"
+                sizes={
+                  proof.length > 1
+                    ? "(min-width: 768px) 44vw, 100vw"
+                    : "(min-width: 768px) 760px, 100vw"
+                }
               />
               <figcaption>{demo.caption}</figcaption>
             </figure>
           ))}
         </div>
-        <CommercialLink product={product} placement="detail_footer" />
-      </section>
-    </article>
+        <footer className={styles.credit}>
+          <span>Produto criado por Eduardo Pavani</span>
+          <a href={product.url}>
+            {product.slug === "ctcheck" ? "Contato sobre o projeto" : "Site do produto"}{" "}
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </footer>
+      </article>
+    </main>
   );
 }

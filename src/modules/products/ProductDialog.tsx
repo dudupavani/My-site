@@ -24,7 +24,7 @@ export function ProductDialog({ name, children }: { name: string; children: Reac
     <dialog
       ref={dialogRef}
       aria-label={name}
-      className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-white p-0 text-zinc-950"
+      className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-[#191916] p-0 text-[#f6f2e9]"
       onKeyDown={(event) => {
         if (event.key === "Escape") {
           event.preventDefault();
@@ -36,11 +36,11 @@ export function ProductDialog({ name, children }: { name: string; children: Reac
         router.back();
       }}
     >
-      <div className="sticky top-0 z-20 flex justify-end border-b border-zinc-200 bg-white px-6 py-2">
+      <div className="sticky top-0 z-20 flex justify-end border-b border-[#49463e] bg-[#191916] px-6 py-2">
         <button
           type="button"
           autoFocus
-          className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-medium hover:bg-zinc-100"
+          className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-medium hover:bg-[#34342d]"
           onClick={() => router.back()}
         >
           Fechar <X aria-hidden="true" size={18} />
