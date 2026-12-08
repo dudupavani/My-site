@@ -23,8 +23,8 @@ export const products = [
       },
     ],
     url: "https://iafotoestudio.com.br/",
-    image: "/images/vitrine/ia-foto-estudio.webp",
-    alt: "A mesma pizza na foto original à esquerda e na versão do IA Foto Estúdio à direita",
+    image: "/images/vitrine/ia-foto-estudio-monitor.webp",
+    alt: "Mockup do IA Foto Estúdio em um monitor de mesa, com a seleção de cenários ao lado da foto",
   },
   {
     slug: "cardapio-inteligente",

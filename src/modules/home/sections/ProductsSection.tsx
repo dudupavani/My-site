@@ -55,8 +55,16 @@ export function ProductsSection() {
             >
               <div className="relative aspect-[16/9] overflow-hidden bg-[#2d2d28] sm:row-span-2">
                 <Image
-                  src={product.image}
-                  alt={product.alt}
+                  src={
+                    product.slug === "ia-foto-estudio"
+                      ? "/images/vitrine/ia-foto-estudio-mockup.webp"
+                      : product.image
+                  }
+                  alt={
+                    product.slug === "ia-foto-estudio"
+                      ? "Mockup do editor em um notebook ao lado de fotos impressas"
+                      : product.alt
+                  }
                   fill
                   sizes="(min-width: 1280px) 365px, (min-width: 640px) 33vw, 100vw"
                   className="object-cover motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-[1.025]"

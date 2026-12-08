@@ -16,12 +16,33 @@ const demonstrations = {
   ],
   "ia-foto-estudio": [
     {
-      file: "editor",
-      width: 585,
-      height: 585,
-      alt: "Editor com mesa decorada e tema de Natal selecionados.",
+      file: "editor-desktop",
+      width: 1900,
+      height: 1095,
+      alt: "Captura do editor desktop com biblioteca de fotos, prévia do prato e opções de cenário.",
       caption:
-        "No editor, combine o ambiente com a ocasião da sua oferta. Aqui, a mesa decorada recebe um tema de Natal.",
+        "No desktop, a biblioteca, a foto e as opções de cenário ficam visíveis lado a lado.",
+    },
+    {
+      file: "ia-foto-estudio-celular",
+      width: 900,
+      height: 1350,
+      alt: "Mockup do IA Foto Estúdio em um celular sobre uma mesa de madeira.",
+      caption: "Mockup da experiência móvel, com a escolha de ambiente e tema.",
+    },
+    {
+      file: "editor-mobile",
+      width: 720,
+      height: 1600,
+      alt: "Captura da versão móvel com seleção de ambiente e tema.",
+      caption: "No celular, a seleção de ambiente e tema ganha uma etapa própria.",
+    },
+    {
+      file: "antes-depois",
+      width: 1200,
+      height: 750,
+      alt: "A mesma pizza na foto original e na versão do IA Foto Estúdio.",
+      caption: "A mesma pizza antes e depois da edição de cenário e iluminação.",
     },
   ],
   "cardapio-inteligente": [
@@ -93,7 +114,7 @@ export function ProductDetail({ product }: { product: Product }) {
             ))}
           </ol>
         </section>
-        <div className={styles.proof} data-pair={proof.length > 1}>
+        <div className={styles.proof} data-pair={proof.length > 1} data-product={product.slug}>
           {proof.map((demo) => (
             <figure key={demo.file}>
               <Image
