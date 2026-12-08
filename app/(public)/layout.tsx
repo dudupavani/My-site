@@ -24,7 +24,7 @@ const websiteSchema = {
     "Estratégia, clareza e execução na construção de produtos digitais.",
 };
 
-export default function PublicLayout({ children }: { children: ReactNode }) {
+export default function PublicLayout({ children, productModal }: { children: ReactNode; productModal: ReactNode }) {
   return (
     <div className="public-theme">
       <script
@@ -36,6 +36,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
       />
       {children}
+      {productModal}
     </div>
   );
 }

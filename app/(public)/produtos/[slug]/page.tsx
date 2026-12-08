@@ -1,0 +1,38 @@
+import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
+
+import { products } from "@/src/modules/products/catalog";
+import { ProductDetail } from "@/src/modules/products/ProductDetail";
+import {
+  productMetadata,
+  resolveProduct,
+  type ProductRouteProps,
+} from "@/src/modules/products/product-route";
+
+export const generateMetadata = productMetadata;
+
+export function generateStaticParams() {
+  return products.map(({ slug }) => ({ slug }));
+}
+
+export default async function ProductPage(props: ProductRouteProps) {
+  const product = await resolveProduct(props);
+  return (
+    <>
+      <nav
+        aria-label="Navegação de produtos"
+        className="border-b border-zinc-200 bg-white px-6 py-4"
+      >
+        <div className="mx-auto max-w-6xl">
+          <Link
+            href="/#produtos"
+            className="inline-flex items-center gap-2 py-1 font-medium text-zinc-800 hover:underline"
+          >
+            <ArrowLeft aria-hidden="true" size={18} /> Todos os produtos
+          </Link>
+        </div>
+      </nav>
+      <ProductDetail product={product} />
+    </>
+  );
+}

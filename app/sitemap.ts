@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { products } from "@/src/modules/products/catalog";
 import { listPublicCategories } from "@/src/modules/blog/server/queries";
 import { getSupabaseAdminClient } from "@/src/shared/server/supabase";
 
@@ -66,6 +67,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "yearly",
       priority: 0.2,
     },
+    ...products.map(({ slug }) => ({ url: `${BASE_URL}/produtos/${slug}` })),
     ...categoryUrls,
     ...posts,
   ];

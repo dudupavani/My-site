@@ -51,6 +51,7 @@ export function PublicHeader({ variant }: PublicHeaderProps) {
             <Link href="/" className="public-header-link">
               Home
             </Link>
+            <Link href="/#produtos" className="public-header-link">Produtos</Link>
             <Link href="/trajetoria" className="public-header-link">
               Trajetória
             </Link>
@@ -156,6 +157,7 @@ export function PublicHeader({ variant }: PublicHeaderProps) {
             >
               Home
             </Link>
+            <Link href="/#produtos" onClick={() => setIsMenuOpen(false)}>Produtos</Link>
             <Link
               href="/trajetoria"
               onClick={() => setIsMenuOpen(false)}
