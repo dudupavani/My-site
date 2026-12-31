@@ -83,7 +83,7 @@ export function ProductDetail({ product }: { product: Product }) {
 
         <div className={styles.gallery}>
           {product.gallery.map((item) => (
-            <figure key={item.src}>
+            <figure key={item.src} data-half={item.half}>
               <Image
                 src={item.src}
                 alt={item.alt}

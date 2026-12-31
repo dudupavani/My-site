@@ -1,4 +1,12 @@
-type ProductImage = { src: string; width: number; height: number; alt: string; caption: string };
+type ProductImage = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+  /** Ocupa meia linha no desktop. Use em pares da mesma proporção. */
+  half?: true;
+};
 
 export type Product = {
   slug: "ia-foto-estudio" | "cardapio-feito" | "pomake" | "ctcheck";
@@ -141,10 +149,33 @@ export const products: Product[] = [
       },
     ],
     link: { href: "https://pomake.com.br/", label: "Conhecer o Pomake" },
-    image: "/images/vitrine/pomake-capa.webp",
-    portrait: "/images/vitrine/detalhes/vertical-pomake.webp",
-    alt: "Pomake em dois celulares, com um post pronto e a galeria de criações",
+    image: "/images/vitrine/pomake-celular.webp",
+    portrait: "/images/vitrine/detalhes/pomake-notebook.webp",
+    alt: "Mulher sorrindo mostra no celular a galeria de posts criados no Pomake",
     gallery: [
+      {
+        src: "/images/vitrine/detalhes/pomake-inicio.webp",
+        width: 1391,
+        height: 963,
+        alt: "Tela inicial do Pomake com os formatos de post e as criações recentes.",
+        caption: "A criação começa pela escolha do formato.",
+      },
+      {
+        src: "/images/vitrine/detalhes/pomake-notebook.webp",
+        width: 941,
+        height: 1364,
+        alt: "Pessoa usando o Pomake no notebook em uma mesa de trabalho.",
+        caption: "Do formato ao post, na mesma tela.",
+        half: true,
+      },
+      {
+        src: "/images/vitrine/detalhes/pomake-monitor.webp",
+        width: 941,
+        height: 1364,
+        alt: "Biblioteca de posts do Pomake aberta em um monitor.",
+        caption: "Os posts criados ficam na biblioteca da marca.",
+        half: true,
+      },
       {
         src: "/images/vitrine/detalhes/pomake.webp",
         width: 1200,
@@ -158,6 +189,7 @@ export const products: Product[] = [
         height: 524,
         alt: "Seleção da paleta de cores e da fonte da marca.",
         caption: "Paleta e fonte da marca.",
+        half: true,
       },
       {
         src: "/images/vitrine/detalhes/pomake-fotografia.webp",
@@ -165,6 +197,7 @@ export const products: Product[] = [
         height: 524,
         alt: "Seleção de temas fotográficos por tipo de negócio.",
         caption: "Tema fotográfico por tipo de negócio.",
+        half: true,
       },
     ],
   },

@@ -274,12 +274,11 @@
     gap: 1.5rem;
   }
 
-  /* Com três imagens, a primeira ocupa a linha e as outras formam um par. */
-  .gallery:has(figure:nth-child(3)) {
+  .gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .gallery:has(figure:nth-child(3)) figure:first-child {
+  .gallery figure:not([data-half]) {
     grid-column: 1 / -1;
   }
 }
