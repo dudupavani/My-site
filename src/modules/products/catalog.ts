@@ -23,6 +23,8 @@ export type Product = {
   steps: { title: string; text: string }[];
   link: { href: string; label: string };
   image: string;
+  /** Imagem do card na home, quando diferente da capa da página. */
+  thumb?: string;
   /** Recorte vertical usado no carrossel da hero. */
   portrait: string;
   alt: string;
@@ -82,12 +84,13 @@ export const products: Product[] = [
       },
     ],
     link: { href: "https://iafotoestudio.com.br/", label: "Conhecer o IA Foto Estúdio" },
-    image: "/images/vitrine/ia-foto-estudio-pratos.webp",
-    portrait: "/images/vitrine/detalhes/ia-foto-estudio-celular.webp",
+    image: "/images/products/ia-foto-estudio/capa.webp",
+    thumb: "/images/products/ia-foto-estudio/notebook.webp",
+    portrait: "/images/products/ia-foto-estudio/vertical.webp",
     alt: "Hambúrguer, pizza, cachorro-quente e feijoada em fotos criadas no IA Foto Estúdio",
     gallery: [
       {
-        src: "/images/vitrine/detalhes/ia-foto-hamburguer.webp",
+        src: "/images/products/ia-foto-estudio/hamburguer.webp",
         width: 1600,
         height: 800,
         alt: "O mesmo hambúrguer na foto original e na imagem criada pelo IA Foto Estúdio.",
@@ -95,7 +98,7 @@ export const products: Product[] = [
         half: true,
       },
       {
-        src: "/images/vitrine/detalhes/ia-foto-pizza.webp",
+        src: "/images/products/ia-foto-estudio/pizza.webp",
         width: 1600,
         height: 800,
         alt: "A mesma pizza na foto original e na imagem criada pelo IA Foto Estúdio.",
@@ -103,7 +106,7 @@ export const products: Product[] = [
         half: true,
       },
       {
-        src: "/images/vitrine/detalhes/ia-foto-cachorro-quente.webp",
+        src: "/images/products/ia-foto-estudio/cachorro-quente.webp",
         width: 1600,
         height: 800,
         alt: "O mesmo cachorro-quente na foto original e na imagem criada pelo IA Foto Estúdio.",
@@ -111,7 +114,7 @@ export const products: Product[] = [
         half: true,
       },
       {
-        src: "/images/vitrine/detalhes/ia-foto-marmita.webp",
+        src: "/images/products/ia-foto-estudio/marmita.webp",
         width: 1600,
         height: 800,
         alt: "A mesma marmita na foto original e na imagem criada pelo IA Foto Estúdio.",
@@ -119,14 +122,14 @@ export const products: Product[] = [
         half: true,
       },
       {
-        src: "/images/vitrine/ia-foto-estudio-mockup.webp",
+        src: "/images/products/ia-foto-estudio/notebook.webp",
         width: 1600,
         height: 924,
         alt: "IA Foto Estúdio aberto em um notebook, ao lado de fotos impressas de pratos.",
         caption: "Você escolhe o cenário na tela e gera a foto.",
       },
       {
-        src: "/images/vitrine/detalhes/editor-desktop.webp",
+        src: "/images/products/ia-foto-estudio/editor-desktop.webp",
         width: 1900,
         height: 1095,
         alt: "Editor com a biblioteca de fotos, o prato em destaque e as opções de cenário.",
@@ -161,19 +164,19 @@ export const products: Product[] = [
       },
     ],
     link: { href: "https://cardapiofeito.com.br/", label: "Conhecer o Cardápio Feito" },
-    image: "/images/vitrine/cardapio-feito.webp",
-    portrait: "/images/vitrine/detalhes/vertical-cardapio-feito.webp",
-    alt: "Cardápio Feito em dois celulares, com a edição e a prévia de um cardápio de cupcakes",
+    image: "/images/products/cardapio-feito/thumb-header.webp",
+    portrait: "/images/products/cardapio-feito/vertical.webp",
+    alt: "Cardápio Feito em dois celulares, com um cardápio de cupcakes pronto e a tela de criação, entre modelos de cardápio",
     gallery: [
       {
-        src: "/images/vitrine/detalhes/cardapio-feito-fluxo.webp",
+        src: "/images/products/cardapio-feito/fluxo.webp",
         width: 2000,
         height: 1250,
         alt: "À esquerda, a lista de doces colada no aplicativo. À direita, um cardápio pronto no celular.",
         caption: "Da lista colada ao cardápio que a cliente abre.",
       },
       {
-        src: "/images/vitrine/detalhes/cardapio-feito-modelos.webp",
+        src: "/images/products/cardapio-feito/modelos.webp",
         width: 2000,
         height: 1250,
         alt: "O cardápio do mesmo ateliê em três modelos de design.",
@@ -207,19 +210,19 @@ export const products: Product[] = [
       },
     ],
     link: { href: "https://pomake.com.br/", label: "Conhecer o Pomake" },
-    image: "/images/vitrine/pomake-celular.webp",
-    portrait: "/images/vitrine/detalhes/pomake-notebook.webp",
+    image: "/images/products/pomake/capa.webp",
+    portrait: "/images/products/pomake/notebook.webp",
     alt: "Mulher sorrindo mostra no celular a galeria de posts criados no Pomake",
     gallery: [
       {
-        src: "/images/vitrine/detalhes/pomake-inicio.webp",
+        src: "/images/products/pomake/inicio.webp",
         width: 1391,
         height: 963,
         alt: "Tela inicial do Pomake com os formatos de post e as criações recentes.",
         caption: "A criação começa pela escolha do formato.",
       },
       {
-        src: "/images/vitrine/detalhes/pomake-notebook.webp",
+        src: "/images/products/pomake/notebook.webp",
         width: 941,
         height: 1364,
         alt: "Pessoa usando o Pomake no notebook em uma mesa de trabalho.",
@@ -227,34 +230,11 @@ export const products: Product[] = [
         half: true,
       },
       {
-        src: "/images/vitrine/detalhes/pomake-monitor.webp",
+        src: "/images/products/pomake/monitor.webp",
         width: 941,
         height: 1364,
         alt: "Biblioteca de posts do Pomake aberta em um monitor.",
         caption: "Os posts criados ficam na biblioteca da marca.",
-        half: true,
-      },
-      {
-        src: "/images/vitrine/detalhes/pomake.webp",
-        width: 1200,
-        height: 616,
-        alt: "Post de confeitaria finalizado, com a arte à esquerda e a legenda à direita.",
-        caption: "Arte e legenda prontas para revisar e publicar.",
-      },
-      {
-        src: "/images/vitrine/detalhes/pomake-cores.webp",
-        width: 800,
-        height: 524,
-        alt: "Seleção da paleta de cores e da fonte da marca.",
-        caption: "Paleta e fonte da marca.",
-        half: true,
-      },
-      {
-        src: "/images/vitrine/detalhes/pomake-fotografia.webp",
-        width: 800,
-        height: 524,
-        alt: "Seleção de temas fotográficos por tipo de negócio.",
-        caption: "Tema fotográfico por tipo de negócio.",
         half: true,
       },
     ],
@@ -314,19 +294,19 @@ export const products: Product[] = [
       href: "https://wa.me/5548991587232?text=Quero%20testar%20o%20CTCheck%20com%20uma%20viagem%20da%20minha%20transportadora.",
       label: "Testar com uma viagem de verdade",
     },
-    image: "/images/vitrine/ctcheck-capa.webp",
-    portrait: "/images/vitrine/detalhes/vertical-ctcheck.webp",
+    image: "/images/products/ctcheck/capa.webp",
+    portrait: "/images/products/ctcheck/vertical.webp",
     alt: "Painel do CTCheck com as entregas de uma viagem e o aplicativo do motorista",
     gallery: [
       {
-        src: "/images/vitrine/detalhes/ctcheck-painel.webp",
+        src: "/images/products/ctcheck/painel.webp",
         width: 2000,
         height: 1250,
         alt: "Painel da transportadora com os canhotos de uma entrega aguardando conferência.",
         caption: "No painel, a equipe confere os canhotos. Dados fictícios.",
       },
       {
-        src: "/images/vitrine/detalhes/ctcheck-app.webp",
+        src: "/images/products/ctcheck/app.webp",
         width: 2000,
         height: 1250,
         alt: "Aplicativo do motorista com entregas confirmadas, em conferência e com foto a refazer.",

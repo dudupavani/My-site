@@ -37,7 +37,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${googleSansFlex.variable} ${spaceMono.variable}`}
     >
-      <body className="bg-white">
+      <body className="bg-white max-hero:has-[#home-menu[open]]:overflow-hidden">
         {/* GTM noscript — deve ser o primeiro elemento do body */}
         <noscript>
           <iframe

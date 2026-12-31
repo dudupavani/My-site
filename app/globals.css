@@ -4,6 +4,46 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@theme inline {
+  /* Largura em que o topo da home passa do celular para o desktop (821px). */
+  --breakpoint-hero: 51.3125rem;
+
+  --color-cream: #f4efe6;
+  --color-sand: #b9b2a5;
+  --color-ink: #0f0d0a;
+}
+
+@theme {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Entradas do topo da home, usadas com animate-[...] */
+@keyframes portrait-in {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes line-in {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes letter-in {
+  from {
+    transform: translateY(115%);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
 /* Restaura estilos de heading/lista dentro do editor CKEditor,
    sobrescritos pelo preflight do Tailwind */
 .ck-content h1 {

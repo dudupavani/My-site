@@ -50,7 +50,7 @@ export function ProductsSection() {
               >
                 <div className="relative aspect-[16/10] overflow-hidden rounded-3xl bg-[#17120d]">
                   <Image
-                    src={product.image}
+                    src={product.thumb ?? product.image}
                     alt=""
                     fill
                     sizes="(min-width: 1536px) 624px, (min-width: 768px) 48vw, 100vw"

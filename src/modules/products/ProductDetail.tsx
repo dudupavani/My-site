@@ -1,11 +1,13 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import type { Product } from "./catalog";
-import styles from "./ProductDetail.module.css";
+
+const sectionTitle =
+  "text-[clamp(1.6rem,2.6vw,2.25rem)] leading-[1.2] font-light tracking-[-0.03em] text-balance text-gold-400";
 
 function ProductLink({ link }: { link: Product["link"] }) {
   return (
-    <a href={link.href} target="_blank" rel="noopener noreferrer" className={styles.link}>
+    <a href={link.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-gold-400 px-5 py-2.5 font-medium whitespace-nowrap text-gold-950 transition-colors duration-200 hover:bg-gold-500 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-gold-400 max-md:w-full">
       {link.label}
       <ArrowUpRight size={18} aria-hidden="true" />
     </a>
@@ -14,89 +16,104 @@ function ProductLink({ link }: { link: Product["link"] }) {
 
 export function ProductDetail({ product }: { product: Product }) {
   return (
-    <main className={styles.detail}>
-      <article>
-        <header className={styles.hero}>
+    <main className="min-h-full bg-ink px-[clamp(1.25rem,4vw,3rem)] pt-[clamp(2rem,5vw,4.5rem)] pb-[calc(2.5rem+env(safe-area-inset-bottom))] text-cream">
+      <article className="mx-auto max-w-7xl">
+        <header className="mb-[clamp(2rem,4vw,3.5rem)] grid gap-8 md:grid-cols-[minmax(0,1fr)_21rem] md:gap-12">
           <div>
-            <h1>{product.name}</h1>
-            <p className={styles.promise}>{product.promise}</p>
+            <h1 className="text-[clamp(2.75rem,7vw,6rem)] leading-none font-light tracking-[-0.045em] text-balance">
+              {product.name}
+            </h1>
+            <p className="mt-5 max-w-[34ch] text-[clamp(1.15rem,2vw,1.6rem)] leading-[1.4] text-pretty text-sand">
+              {product.promise}
+            </p>
           </div>
-          <div className={styles.facts}>
-            <dl>
+          <div className="grid content-end gap-7">
+            <dl className="grid gap-4">
               <div>
-                <dt>Para quem</dt>
-                <dd>{product.audience}</dd>
+                <dt className="text-sm/normal text-gold-500">Para quem</dt>
+                <dd className="mt-0.5">{product.audience}</dd>
               </div>
               <div>
-                <dt>Situação</dt>
-                <dd>{product.status}</dd>
+                <dt className="text-sm/normal text-gold-500">Situação</dt>
+                <dd className="mt-0.5">{product.status}</dd>
               </div>
             </dl>
             <ProductLink link={product.link} />
           </div>
         </header>
 
-        <div className={styles.cover}>
+        <div className="relative aspect-16/10 overflow-hidden rounded-[clamp(14px,1.8vw,24px)] bg-gold-950">
           <Image
             src={product.image}
             alt={product.alt}
             fill
+            className="object-cover"
             sizes="(min-width: 1328px) 1280px, 100vw"
             loading="eager"
           />
         </div>
 
-        <section className={styles.about}>
-          <h2>{product.headline ?? "O produto"}</h2>
+        <section className="grid gap-6 py-[clamp(3rem,7vw,6rem)] md:grid-cols-[1fr_2fr] md:gap-x-12">
+          <h2 className={sectionTitle}>{product.headline ?? "O produto"}</h2>
           <div>
-            <p className={styles.lead}>{product.description}</p>
-            <p>{product.value}</p>
+            <p className="mb-6 max-w-[60ch] text-[clamp(1.15rem,1.7vw,1.4rem)] leading-[1.6] text-pretty">
+              {product.description}
+            </p>
+            <p className="max-w-[60ch] text-[1.05rem] leading-[1.7] text-pretty text-sand">
+              {product.value}
+            </p>
           </div>
         </section>
 
         {product.gains && (
-          <section className={styles.gains}>
-            <h2>{product.gains.title}</h2>
+          <section className="grid gap-6 pb-[clamp(3rem,7vw,6rem)] md:grid-cols-[1fr_2fr] md:gap-x-12">
+            <h2 className={sectionTitle}>{product.gains.title}</h2>
             <ul>
               {product.gains.items.map((item) => (
-                <li key={item.title}>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
+                <li
+                  key={item.title}
+                  className="grid gap-x-8 gap-y-1.5 border-t border-gold-800 py-5.5 last:pb-0 md:grid-cols-[2fr_3fr] md:first:border-t-0 md:first:pt-0"
+                >
+                  <h3 className="text-xl/[1.35] font-medium text-balance">{item.title}</h3>
+                  <p className="max-w-[48ch] leading-[1.6] text-pretty text-sand">{item.text}</p>
                 </li>
               ))}
             </ul>
           </section>
         )}
 
-        <section className={styles.how}>
-          <h2>Como funciona</h2>
-          <ol>
+        <section className="pb-[clamp(3rem,7vw,6rem)]">
+          <h2 className={sectionTitle}>Como funciona</h2>
+          <ol className="mt-8 grid gap-8 md:grid-cols-3 md:gap-6">
             {product.steps.map((step, index) => (
-              <li key={step.title}>
-                <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
+              <li key={step.title} className="border-t border-gold-800 pt-5">
+                <span aria-hidden="true" className="font-mono text-[0.9rem] text-gold-500">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-2.5 mb-1.5 text-xl/normal font-medium text-balance">{step.title}</h3>
+                <p className="max-w-[42ch] leading-[1.6] text-pretty text-sand">{step.text}</p>
               </li>
             ))}
           </ol>
         </section>
 
-        <div className={styles.gallery}>
+        <div className="grid gap-x-6 gap-y-[clamp(2rem,4vw,3rem)] md:grid-cols-2">
           {product.gallery.map((item) => (
-            <figure key={item.src} data-half={item.half}>
+            <figure key={item.src} className={item.half ? undefined : "md:col-span-full"}>
               <Image
                 src={item.src}
                 alt={item.alt}
                 width={item.width}
                 height={item.height}
+                className="h-auto w-full rounded-[clamp(14px,1.8vw,24px)]"
                 sizes="(min-width: 1328px) 1280px, 100vw"
               />
-              <figcaption>{item.caption}</figcaption>
+              <figcaption className="mt-3.5 text-[0.95rem] text-sand">{item.caption}</figcaption>
             </figure>
           ))}
         </div>
 
-        <footer className={styles.end}>
+        <footer className="mt-[clamp(3rem,6vw,5rem)] flex flex-wrap items-center justify-between gap-5 border-t border-gold-800 pt-7 text-sand">
           <p>Produto criado por Eduardo Pavani</p>
           <ProductLink link={product.link} />
         </footer>

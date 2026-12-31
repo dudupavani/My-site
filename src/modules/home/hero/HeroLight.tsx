@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 const SYMBOL_PATH =
   "M52.2754 109.523C59.8043 117.109 70.0275 121.414 80.718 121.5L80.8814 162C59.4153 161.957 38.8432 153.404 23.6797 138.218C8.51616 123.032 -4.36274e-05 102.454 0 81V0H81.0448C95.2635 0.0157129 109.228 3.76986 121.536 10.8855C133.844 18.0012 144.062 28.2278 151.165 40.5388C158.267 52.8497 162.004 66.8115 162 81.0224C161.996 95.2333 158.251 109.193 151.142 121.5H81.3716C92.1188 121.457 102.409 117.148 109.977 109.522C117.546 101.896 121.774 91.578 121.731 80.8367C121.687 70.0954 117.376 59.8113 109.746 52.2467C102.116 44.6821 91.792 40.4567 81.0448 40.5H40.5224V81C40.5221 91.6849 44.7465 101.937 52.2754 109.523Z";
 
-// Mesmo deslocamento do `translate` de .portrait em Hero.module.css.
+// Mesmo deslocamento (-translate-x) do retrato em HeroSection.tsx.
 const PORTRAIT_SHIFT = 0.515;
 const FRAME_INTERVAL_MS = 30;
 
@@ -103,10 +103,8 @@ function drawBlurredSymbol() {
   return canvas;
 }
 
-type HeroLightProps = { portrait: string; className?: string };
-
-/** Fundo animado da hero. Sem WebGL, fica o gradiente de .hero. */
-export function HeroLight({ portrait, className }: HeroLightProps) {
+/** Fundo animado da hero. Sem WebGL, fica o gradiente de fundo da hero. */
+export function HeroLight({ portrait }: { portrait: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -208,5 +206,11 @@ export function HeroLight({ portrait, className }: HeroLightProps) {
     };
   }, [portrait]);
 
-  return <canvas ref={ref} aria-hidden="true" className={className} />;
+  return (
+    <canvas
+      ref={ref}
+      aria-hidden="true"
+      className="absolute inset-0 -z-5 size-full opacity-0 transition-opacity duration-900 data-ready:opacity-100"
+    />
+  );
 }
