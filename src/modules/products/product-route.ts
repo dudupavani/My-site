@@ -17,7 +17,7 @@ export async function productMetadata(props: ProductRouteProps): Promise<Metadat
   const url = `/produtos/${product.slug}`;
   return {
     title,
-    description: product.description,
+    description: product.promise,
     alternates: { canonical: url },
     openGraph: {
       type: "website",
@@ -25,13 +25,13 @@ export async function productMetadata(props: ProductRouteProps): Promise<Metadat
       siteName: "Eduardo Pavani",
       title,
       url,
-      description: product.description,
+      description: product.promise,
       images: [product.image],
     },
     twitter: {
       card: "summary_large_image",
       title,
-      description: product.description,
+      description: product.promise,
       images: [product.image],
     },
   };

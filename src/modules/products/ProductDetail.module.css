@@ -1,130 +1,285 @@
 .detail {
-  min-height: 100vh;
-  padding: clamp(3rem, 8vw, 7rem) 1.5rem 3rem;
-  background: #191916;
-  color: #f6f2e9;
+  --line: rgb(244 239 230 / 0.14);
+  --soft: #b9b2a5;
+
+  min-height: 100%;
+  padding: clamp(2rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3rem)
+    calc(2.5rem + env(safe-area-inset-bottom));
+  background: #0f0d0a;
+  color: #f4efe6;
 }
 
 .detail article {
-  max-width: 70rem;
+  max-width: 80rem;
   margin-inline: auto;
 }
+
+.detail h1,
+.detail h2,
+.detail h3 {
+  text-wrap: balance;
+}
+
+.detail p {
+  text-wrap: pretty;
+}
+
+/* Abertura */
+
 .hero {
-  margin-bottom: clamp(2rem, 5vw, 4rem);
+  display: grid;
+  gap: 2rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
 }
-.audience {
-  color: #c4af81;
-  font-size: 0.9rem;
-}
+
 .hero h1 {
-  margin-block: 0.65rem;
-  font-size: clamp(3rem, 9vw, 8rem);
-  font-weight: 350;
-  letter-spacing: -0.075em;
-  line-height: 0.99;
-  overflow-wrap: anywhere;
-}
-.promise {
-  max-width: 42ch;
-  color: #d0cbc0;
-  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
-}
-.cover {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  background: #242420;
-}
-.cover img {
-  object-fit: contain;
-}
-.cover[data-product="ctcheck"] img {
-  object-fit: cover;
-  object-position: center 52%;
-}
-.section {
-  display: grid;
-  gap: 1.5rem;
-  padding-block: clamp(1.75rem, 5vw, 3.75rem);
-  border-top: 1px solid #49463e;
-}
-.cover + .section {
-  margin-top: clamp(2.5rem, 6vw, 5rem);
-}
-.section h2 {
-  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  font-size: clamp(2.75rem, 7vw, 6rem);
+  font-weight: 300;
   letter-spacing: -0.045em;
+  line-height: 1;
 }
-.section h3 {
-  margin-bottom: 0.35rem;
-  font-size: 1.15rem;
+
+.promise {
+  max-width: 34ch;
+  margin-top: 1.25rem;
+  color: var(--soft);
+  font-size: clamp(1.15rem, 2vw, 1.6rem);
+  line-height: 1.4;
 }
-.section p {
-  color: #d0cbc0;
-  max-width: 65ch;
-  line-height: 1.7;
-}
-.section p + h3 {
-  margin-top: 1.75rem;
-}
-.steps {
-  display: grid;
-  gap: 1.25rem;
-}
-.proof {
+
+.facts {
   display: grid;
   gap: 1.75rem;
-  max-width: 50rem;
-  margin: 0 auto;
+  align-content: end;
 }
-.proof figure {
+
+.facts dl {
+  display: grid;
+  gap: 1rem;
+}
+
+.facts dt {
+  color: var(--color-gold-400);
+  font-size: 0.875rem;
+}
+
+.facts dd {
+  margin-top: 0.15rem;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: 999px;
+  background: #f4efe6;
+  color: #17120d;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 200ms ease;
+}
+
+.link:hover {
+  background: var(--color-gold-300);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--color-gold-300);
+  outline-offset: 3px;
+}
+
+/* Imagens */
+
+.cover {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: clamp(14px, 1.8vw, 24px);
+  background: #17120d;
+}
+
+.cover img {
+  object-fit: cover;
+}
+
+.gallery {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem) 1.5rem;
+}
+
+.gallery figure {
   margin: 0;
 }
-.proof img {
+
+.gallery img {
   display: block;
   width: 100%;
   height: auto;
-  object-fit: contain;
-  max-height: 36rem;
-  background: #242420;
+  border-radius: clamp(14px, 1.8vw, 24px);
 }
-.proof figcaption {
-  margin-top: 0.75rem;
-  color: #c4bdb0;
+
+.gallery figcaption {
+  margin-top: 0.85rem;
+  color: var(--soft);
   font-size: 0.95rem;
 }
-.credit {
+
+/* Texto */
+
+.about,
+.how {
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+
+.about h2,
+.how h2 {
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.about {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.about p {
+  max-width: 60ch;
+  color: var(--soft);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.about .lead {
+  margin-bottom: 1.5rem;
+  color: inherit;
+  font-size: clamp(1.15rem, 1.7vw, 1.4rem);
+  line-height: 1.6;
+}
+
+.gains {
+  display: grid;
+  gap: 1.5rem;
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+}
+
+.gains h2 {
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.gains li {
+  display: grid;
+  gap: 0.4rem 2rem;
+  padding-block: 1.35rem;
+  border-top: 1px solid var(--line);
+}
+
+.gains li:last-child {
+  padding-bottom: 0;
+}
+
+.gains h3 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.gains p {
+  max-width: 48ch;
+  color: var(--soft);
+  line-height: 1.6;
+}
+
+.how {
+  padding-top: 0;
+}
+
+.how ol {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.how li {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.how li span {
+  color: var(--color-gold-400);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+
+.how h3 {
+  margin-block: 0.6rem 0.4rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.how li p {
+  max-width: 42ch;
+  color: var(--soft);
+  line-height: 1.6;
+}
+
+.end {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.8rem;
-  margin-top: 4rem;
-  border-top: 1px solid #49463e;
-  padding-top: 1.25rem;
-  color: #c4bdb0;
-}
-.credit a {
-  display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  text-decoration: underline;
-  text-underline-offset: 0.22em;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+}
+
+@media (max-width: 767px) {
+  .link {
+    width: 100%;
+  }
 }
 
 @media (min-width: 768px) {
-  .section {
-    grid-template-columns: 1fr 2fr;
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 21rem;
+    gap: 3rem;
   }
-  .proof[data-pair="true"] {
+
+  .about,
+  .gains {
+    grid-template-columns: 1fr 2fr;
+    column-gap: 3rem;
+  }
+
+  .gains li {
+    grid-template-columns: 2fr 3fr;
+  }
+
+  .gains li:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .how ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  /* Com três imagens, a primeira ocupa a linha e as outras formam um par. */
+  .gallery:has(figure:nth-child(3)) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
 
-.proof[data-product="ia-foto-estudio"] figure:first-child {
-  grid-column: 1 / -1;
-}
-
-.proof[data-product="ia-foto-estudio"] figure:nth-child(3) img {
-  width: auto;
-  max-width: 100%;
-  margin-inline: auto;
+  .gallery:has(figure:nth-child(3)) figure:first-child {
+    grid-column: 1 / -1;
+  }
 }

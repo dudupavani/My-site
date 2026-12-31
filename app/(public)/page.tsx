@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { HomePage } from "@/src/modules/home/HomePage";
-import { PublicHeader } from "@/src/shared/ui/PublicHeader";
 import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
@@ -76,10 +75,5 @@ export default async function StartPage({
     redirect(`/admin/auth/callback${query ? `?${query}` : ""}`);
   }
 
-  return (
-    <>
-      <PublicHeader variant="home" />
-      <HomePage />
-    </>
-  );
+  return <HomePage />;
 }

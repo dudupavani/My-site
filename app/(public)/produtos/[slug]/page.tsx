@@ -21,12 +21,12 @@ export default async function ProductPage(props: ProductRouteProps) {
     <>
       <nav
         aria-label="Navegação de produtos"
-        className="border-b border-[#49463e] bg-[#191916] px-6 py-4"
+        className="-mb-px bg-[#0f0d0a] px-[clamp(1.25rem,4vw,3rem)] pt-5 pb-px"
       >
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-7xl">
           <Link
             href="/#produtos"
-            className="inline-flex items-center gap-2 py-1 font-medium text-[#f6f2e9] hover:underline"
+            className="inline-flex items-center gap-2 min-h-11 font-medium text-[#f4efe6] hover:underline"
           >
             <ArrowLeft aria-hidden="true" size={18} /> Voltar à página inicial
           </Link>

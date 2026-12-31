@@ -1,112 +1,246 @@
-export const products = [
+type ProductImage = { src: string; width: number; height: number; alt: string; caption: string };
+
+export type Product = {
+  slug: "ia-foto-estudio" | "cardapio-feito" | "pomake" | "ctcheck";
+  name: string;
+  category: string;
+  status: "No ar" | "Em desenvolvimento";
+  audience: string;
+  promise: string;
+  /** Título da abertura. Sem ele, a seção se chama "O produto". */
+  headline?: string;
+  description: string;
+  value: string;
+  gains?: { title: string; items: { title: string; text: string }[] };
+  steps: { title: string; text: string }[];
+  link: { href: string; label: string };
+  image: string;
+  /** Recorte vertical usado no carrossel da hero. */
+  portrait: string;
+  alt: string;
+  gallery: ProductImage[];
+};
+
+export const products: Product[] = [
   {
     slug: "ia-foto-estudio",
     name: "IA Foto Estúdio",
+    category: "Fotografia",
+    status: "No ar",
     audience: "Restaurantes, deliveries e confeitarias",
-    promise: "Edição fotográfica para negócios de alimentação.",
-    value:
-      "Editar a cena a partir de uma foto do prato mantém o trabalho próximo da rotina de quem cozinha. A mesma foto pode servir de base para testar diferentes apresentações e abastecer cardápio, delivery e redes sociais.",
+    promise: "Transforma a foto de celular do prato em foto de estúdio.",
     description:
-      "Parta da foto do prato que realmente sai da sua cozinha. O estúdio usa IA para trabalhar o cenário e a iluminação e criar imagens para seu cardápio, suas redes sociais e seu delivery.",
+      "Quem vende comida fotografa o prato com o próprio celular e escolhe um cenário. A IA cuida do ambiente, da luz e das sombras, e a imagem fica pronta para o cardápio, o delivery e o Instagram.",
+    value:
+      "A pessoa escolhe opções na tela e não precisa escrever comandos de IA. O cenário parte da foto do prato que ela realmente vende, sem depender de fotógrafo a cada item novo.",
     steps: [
       {
-        title: "Foto de partida",
-        text: "Use o celular e enquadre o prato inteiro em um local iluminado.",
+        title: "Envie a foto",
+        text: "Vale a foto tirada com o celular, do jeito que a pessoa já faz.",
       },
       {
-        title: "Composição da cena",
-        text: "Experimente ambientes de estúdio, mesas decoradas e temas para datas comemorativas.",
+        title: "Escolha o cenário",
+        text: "Ambientes para cada tipo de comida, fundo de estúdio em três ângulos ou temas de datas comemorativas.",
       },
       {
-        title: "Imagem final",
-        text: "Confira o resultado, baixe a imagem e use onde seu cliente escolhe o que pedir.",
+        title: "Baixe a imagem",
+        text: "O resultado sai pronto para publicar onde o cliente escolhe o que pedir.",
       },
     ],
-    url: "https://iafotoestudio.com.br/",
-    image: "/images/vitrine/ia-foto-estudio-monitor.webp",
-    alt: "Mockup do IA Foto Estúdio em um monitor de mesa, com a seleção de cenários ao lado da foto",
+    link: { href: "https://iafotoestudio.com.br/", label: "Conhecer o IA Foto Estúdio" },
+    image: "/images/vitrine/ia-foto-estudio-mockup.webp",
+    portrait: "/images/vitrine/detalhes/ia-foto-estudio-celular.webp",
+    alt: "IA Foto Estúdio aberto em um notebook, ao lado de fotos impressas de pratos",
+    gallery: [
+      {
+        src: "/images/vitrine/detalhes/antes-depois.webp",
+        width: 1200,
+        height: 750,
+        alt: "A mesma pizza na foto original de celular e na imagem criada pelo IA Foto Estúdio.",
+        caption: "A mesma pizza, antes e depois.",
+      },
+      {
+        src: "/images/vitrine/detalhes/editor-desktop.webp",
+        width: 1900,
+        height: 1095,
+        alt: "Editor com a biblioteca de fotos, o prato em destaque e as opções de cenário.",
+        caption: "Biblioteca, foto e cenários na mesma tela.",
+      },
+    ],
   },
   {
-    slug: "cardapio-inteligente",
-    name: "Cardápio Inteligente",
-    audience: "Quem vende doces ou refeições pelo WhatsApp",
-    promise: "Um cardápio editável a partir da lista que o negócio já usa.",
-    value:
-      "O link permanente transforma o cardápio em material que pode ser mantido ao longo do tempo. Quem vende atualiza um preço uma vez e quem já recebeu o link consulta a versão atual.",
+    slug: "cardapio-feito",
+    name: "Cardápio Feito",
+    category: "Alimentação",
+    status: "No ar",
+    audience: "Doceiras e confeiteiras",
+    promise:
+      "A doceira cola a lista de doces e recebe o cardápio pronto, em link, PDF ou imagem.",
     description:
-      "Cole o texto da sua oferta ou importe o arquivo que você já usa. O Cardápio Inteligente organiza os itens em um modelo editável e mantém um link para seus clientes consultarem a versão atual.",
+      "A lista de doces costuma viver no bloco de notas ou em uma conversa do WhatsApp. O Cardápio Feito lê esse texto do jeito que ele está, separa itens, preços e contatos e entrega o cardápio diagramado.",
+    value:
+      "Quando um preço muda, o link continua o mesmo e já mostra a versão nova. A cliente não fica com um cardápio antigo na mão, e a doceira não refaz a arte a cada mudança.",
     steps: [
       {
-        title: "Importação dos itens",
-        text: "Cole nomes, preços e contatos ou importe um arquivo Word, Excel, CSV ou TXT.",
+        title: "Cole a lista",
+        text: "Pode ser o texto bagunçado mesmo. A organização é trabalho do sistema.",
       },
       {
-        title: "Edição do cardápio",
-        text: "Escolha um modelo, ajuste os dados e inclua fotos dos produtos. Se já usa o IA Foto Estúdio, aproveite as imagens que criou lá.",
+        title: "Escolha o modelo",
+        text: "São 11 opções de design. Trocar de modelo não mexe nos doces nem nos preços.",
       },
       {
-        title: "Publicação e atualização",
-        text: "Divulgue o link, baixe o PDF ou envie a imagem pelo WhatsApp. Ao mudar um preço, o endereço continua o mesmo.",
+        title: "Compartilhe",
+        text: "Mande o link no WhatsApp, deixe na bio ou baixe em PDF e imagem.",
       },
     ],
-    url: "https://app.iafotoestudio.com.br/cardapios",
-    image: "/images/vitrine/cardapio-inteligente.webp",
-    alt: "Exemplos de apresentação do Cardápio Inteligente em formato digital",
+    link: { href: "https://cardapiofeito.com.br/", label: "Conhecer o Cardápio Feito" },
+    image: "/images/vitrine/cardapio-feito.webp",
+    portrait: "/images/vitrine/detalhes/vertical-cardapio-feito.webp",
+    alt: "Cardápio Feito em dois celulares, com a edição e a prévia de um cardápio de cupcakes",
+    gallery: [
+      {
+        src: "/images/vitrine/detalhes/cardapio-feito-fluxo.webp",
+        width: 2000,
+        height: 1250,
+        alt: "À esquerda, a lista de doces colada no aplicativo. À direita, um cardápio pronto no celular.",
+        caption: "Da lista colada ao cardápio que a cliente abre.",
+      },
+      {
+        src: "/images/vitrine/detalhes/cardapio-feito-modelos.webp",
+        width: 2000,
+        height: 1250,
+        alt: "O cardápio do mesmo ateliê em três modelos de design.",
+        caption: "O mesmo cardápio em três modelos.",
+      },
+    ],
   },
   {
     slug: "pomake",
     name: "Pomake",
-    audience: "Quem divulga seu negócio nas redes sociais",
-    promise: "Criação de posts a partir da identidade de uma marca.",
-    value:
-      "Separar a configuração da marca da criação de cada post permite reaproveitar decisões de voz e estilo. A cada nova pauta, a pessoa pode se concentrar na mensagem e revisar o resultado.",
+    category: "Conteúdo",
+    status: "No ar",
+    audience: "Quem cuida das redes do próprio negócio",
+    promise: "Cria posts com as cores, o estilo e o jeito de falar da marca.",
     description:
-      "O Pomake guarda as referências de voz e visual do seu negócio. Quando chegar a hora de divulgar um produto ou explicar um serviço, você escolhe o assunto e parte de sugestões de texto e arte.",
+      "A pessoa configura a marca uma vez: cores, fonte, estilo de design, fotografia e voz. Depois escolhe o assunto, e o Pomake cria o texto, a imagem e a arte do post dentro dessa identidade.",
+    value:
+      "Quem toca um negócio trava entre escrever, achar a imagem e montar o design. Com a marca já definida, sobra decidir o assunto e revisar o resultado.",
     steps: [
       {
-        title: "Identidade da marca",
-        text: "Defina as cores, o tom de voz e o estilo de imagem que você quer usar nos posts.",
+        title: "Configure a marca",
+        text: "Paleta, fonte, estilo visual, tema fotográfico e tom de voz ficam salvos.",
       },
       {
-        title: "Pauta e texto",
-        text: "Conte sua ideia e escolha a sugestão de texto que melhor conversa com seu público.",
+        title: "Escolha o texto",
+        text: "A partir do assunto, o Pomake sugere textos para aprovar, editar ou descartar.",
       },
       {
-        title: "Composição e revisão",
-        text: "Gere a arte com as referências da marca e revise o conteúdo antes de publicar.",
+        title: "Publique o post",
+        text: "A arte e a legenda saem juntas e podem ser organizadas no calendário do mês.",
       },
     ],
-    url: "https://pomake.com.br/",
-    image: "/images/vitrine/pomake.webp",
-    alt: "Telas do Pomake para criação de conteúdo de marca",
+    link: { href: "https://pomake.com.br/", label: "Conhecer o Pomake" },
+    image: "/images/vitrine/pomake-capa.webp",
+    portrait: "/images/vitrine/detalhes/vertical-pomake.webp",
+    alt: "Pomake em dois celulares, com um post pronto e a galeria de criações",
+    gallery: [
+      {
+        src: "/images/vitrine/detalhes/pomake.webp",
+        width: 1200,
+        height: 616,
+        alt: "Post de confeitaria finalizado, com a arte à esquerda e a legenda à direita.",
+        caption: "Arte e legenda prontas para revisar e publicar.",
+      },
+      {
+        src: "/images/vitrine/detalhes/pomake-cores.webp",
+        width: 800,
+        height: 524,
+        alt: "Seleção da paleta de cores e da fonte da marca.",
+        caption: "Paleta e fonte da marca.",
+      },
+      {
+        src: "/images/vitrine/detalhes/pomake-fotografia.webp",
+        width: 800,
+        height: 524,
+        alt: "Seleção de temas fotográficos por tipo de negócio.",
+        caption: "Tema fotográfico por tipo de negócio.",
+      },
+    ],
   },
   {
     slug: "ctcheck",
     name: "CTCheck",
-    audience: "Transportadoras e equipes de entrega",
-    promise: "Conferência de comprovantes no transporte rodoviário.",
-    value:
-      "Ao associar a foto à entrega, motorista e transportadora conseguem acompanhar a mesma pendência. O painel distingue documentos aprovados dos que precisam de uma nova foto antes do encerramento da viagem.",
+    category: "Logística",
+    status: "Em desenvolvimento",
+    audience: "Transportadoras e seus motoristas",
+    promise: "O canhoto chega conferido pela IA antes de o caminhão voltar.",
+    headline: "A entrega foi feita. Por que o faturamento ainda espera o papel voltar?",
     description:
-      "O motorista encontra as entregas da viagem no aplicativo Android e envia fotos dos comprovantes. A transportadora acompanha a conferência, e o motorista vê quando precisa reenviar um documento.",
+      "Enquanto o canhoto viaja no caminhão, sua equipe digita documento, liga para motorista e só descobre que falta uma assinatura quando já ficou difícil resolver.",
+    value:
+      "Com o CTCheck, o motorista fotografa o canhoto ainda no cliente. A IA compara a foto com o CT-e e as notas daquela entrega e mostra o que bateu e o que falta. Sua equipe só confirma.",
+    gains: {
+      title: "O que muda na sua transportadora",
+      items: [
+        {
+          title: "Fature mais cedo",
+          text: "O comprovante chega pelo celular, sem esperar o motorista voltar.",
+        },
+        {
+          title: "Pare de digitar documento",
+          text: "Envie até 30 PDFs por vez, inclusive digitalizados. A IA lê MDF-e, CT-e e NF-e e monta a viagem.",
+        },
+        {
+          title: "Corrija o erro na hora",
+          text: "Canhoto faltando, de outra entrega ou sem assinatura volta para o motorista enquanto ele ainda está perto do cliente.",
+        },
+        {
+          title: "Saiba o que foi entregue sem ligar para ninguém",
+          text: "O painel mostra as viagens ativas, as entregas pendentes e o que espera conferência.",
+        },
+        {
+          title: "Ache qualquer comprovante",
+          text: "Cada canhoto fica ligado à viagem, com quem confirmou e quando.",
+        },
+      ],
+    },
     steps: [
       {
-        title: "Preparação da viagem",
-        text: "A equipe importa os PDFs de MDF-e, CT-e e NF-e, revisa os dados extraídos e libera as entregas para o motorista.",
+        title: "Envie os PDFs",
+        text: "A IA cadastra a viagem, as entregas e as notas. O que ela não consegue confirmar aparece com o motivo.",
       },
       {
-        title: "Registro dos canhotos",
-        text: "Fotografe ou selecione os comprovantes de CT-e e NF-e para conferência.",
+        title: "O motorista fotografa",
+        text: "Ele entra só com o CPF. Se o sinal cair, as fotos ficam salvas e o envio continua depois.",
       },
       {
-        title: "Conferência da entrega",
-        text: "A equipe aprova os comprovantes ou pede uma nova foto. Com todas as entregas aprovadas, a viagem é encerrada.",
+        title: "Sua equipe confirma",
+        text: "Os canhotos já chegam comparados com os documentos. É aprovar ou pedir outra foto.",
       },
     ],
-    url: "https://wa.me/5548991587232?text=Quero%20conhecer%20o%20CTCheck%20para%20minha%20transportadora.",
-    image: "/images/vitrine/ctcheck.webp",
-    alt: "Caminhões em uma rodovia",
+    link: {
+      href: "https://wa.me/5548991587232?text=Quero%20testar%20o%20CTCheck%20com%20uma%20viagem%20da%20minha%20transportadora.",
+      label: "Testar com uma viagem de verdade",
+    },
+    image: "/images/vitrine/ctcheck-capa.webp",
+    portrait: "/images/vitrine/detalhes/vertical-ctcheck.webp",
+    alt: "Painel do CTCheck com as entregas de uma viagem e o aplicativo do motorista",
+    gallery: [
+      {
+        src: "/images/vitrine/detalhes/ctcheck-painel.webp",
+        width: 2000,
+        height: 1250,
+        alt: "Painel da transportadora com os canhotos de uma entrega aguardando conferência.",
+        caption: "No painel, a equipe confere os canhotos. Dados fictícios.",
+      },
+      {
+        src: "/images/vitrine/detalhes/ctcheck-app.webp",
+        width: 2000,
+        height: 1250,
+        alt: "Aplicativo do motorista com entregas confirmadas, em conferência e com foto a refazer.",
+        caption: "No aplicativo, o motorista vê a situação de cada entrega. Dados fictícios.",
+      },
+    ],
   },
-] as const;
-
-export type Product = (typeof products)[number];
+];
