@@ -12,7 +12,6 @@ export type Product = {
   slug: "ia-foto-estudio" | "cardapio-feito" | "pomake" | "ctcheck";
   name: string;
   category: string;
-  status: "No ar" | "Em desenvolvimento";
   audience: string;
   promise: string;
   /** Título da abertura. Sem ele, a seção se chama "O produto". */
@@ -25,7 +24,7 @@ export type Product = {
   image: string;
   /** Imagem do card na home, quando diferente da capa da página. */
   thumb?: string;
-  /** Recorte vertical usado no carrossel da hero. */
+  /** Imagem 4:5 do destaque de produtos na hero. */
   portrait: string;
   alt: string;
   gallery: ProductImage[];
@@ -36,9 +35,8 @@ export const products: Product[] = [
     slug: "ia-foto-estudio",
     name: "IA Foto Estúdio",
     category: "Fotografia",
-    status: "No ar",
     audience: "Restaurantes, deliveries e confeitarias",
-    promise: "Transforma a foto do seu celular em uma foto que dá vontade de pedir.",
+    promise: "Seu estúdio de fotos de comida, no bolso.",
     headline: "Sua comida é boa. A foto do cardápio mostra isso?",
     description:
       "No delivery, o cliente come primeiro com os olhos. Se a foto do concorrente abre mais o apetite, o pedido vai para lá, e ninguém avisa você.",
@@ -86,7 +84,7 @@ export const products: Product[] = [
     link: { href: "https://iafotoestudio.com.br/", label: "Conhecer o IA Foto Estúdio" },
     image: "/images/products/ia-foto-estudio/capa.webp",
     thumb: "/images/products/ia-foto-estudio/notebook.webp",
-    portrait: "/images/products/ia-foto-estudio/vertical.webp",
+    portrait: "/images/products/destaque-home/iafotoestudio-destaque.webp",
     alt: "Hambúrguer, pizza, cachorro-quente e feijoada em fotos criadas no IA Foto Estúdio",
     gallery: [
       {
@@ -141,10 +139,8 @@ export const products: Product[] = [
     slug: "cardapio-feito",
     name: "Cardápio Feito",
     category: "Alimentação",
-    status: "No ar",
     audience: "Doceiras e confeiteiras",
-    promise:
-      "A doceira cola a lista de doces e recebe o cardápio pronto, em link, PDF ou imagem.",
+    promise: "O fim do cardápio descartável.",
     description:
       "A lista de doces costuma viver no bloco de notas ou em uma conversa do WhatsApp. O Cardápio Feito lê esse texto do jeito que ele está, separa itens, preços e contatos e entrega o cardápio diagramado.",
     value:
@@ -165,7 +161,7 @@ export const products: Product[] = [
     ],
     link: { href: "https://cardapiofeito.com.br/", label: "Conhecer o Cardápio Feito" },
     image: "/images/products/cardapio-feito/thumb-header.webp",
-    portrait: "/images/products/cardapio-feito/vertical.webp",
+    portrait: "/images/products/destaque-home/cardapio-destaque.webp",
     alt: "Cardápio Feito em dois celulares, com um cardápio de cupcakes pronto e a tela de criação, entre modelos de cardápio",
     gallery: [
       {
@@ -188,9 +184,8 @@ export const products: Product[] = [
     slug: "pomake",
     name: "Pomake",
     category: "Conteúdo",
-    status: "No ar",
     audience: "Quem cuida das redes do próprio negócio",
-    promise: "Cria posts com as cores, o estilo e o jeito de falar da marca.",
+    promise: "Seu time completo de criação de posts.",
     description:
       "A pessoa configura a marca uma vez: cores, fonte, estilo de design, fotografia e voz. Depois escolhe o assunto, e o Pomake cria o texto, a imagem e a arte do post dentro dessa identidade.",
     value:
@@ -211,7 +206,7 @@ export const products: Product[] = [
     ],
     link: { href: "https://pomake.com.br/", label: "Conhecer o Pomake" },
     image: "/images/products/pomake/capa.webp",
-    portrait: "/images/products/pomake/notebook.webp",
+    portrait: "/images/products/destaque-home/pomake-destaque.webp",
     alt: "Mulher sorrindo mostra no celular a galeria de posts criados no Pomake",
     gallery: [
       {
@@ -243,10 +238,10 @@ export const products: Product[] = [
     slug: "ctcheck",
     name: "CTCheck",
     category: "Logística",
-    status: "Em desenvolvimento",
     audience: "Transportadoras e seus motoristas",
-    promise: "O canhoto chega conferido pela IA antes de o caminhão voltar.",
-    headline: "A entrega foi feita. Por que o faturamento ainda espera o papel voltar?",
+    promise: "Agilize a conferência de entregas das suas cargas.",
+    headline:
+      "A entrega foi feita. Por que o faturamento ainda espera o canhoto voltar pelo WhatsApp?",
     description:
       "Enquanto o canhoto viaja no caminhão, sua equipe digita documento, liga para motorista e só descobre que falta uma assinatura quando já ficou difícil resolver.",
     value:
@@ -294,9 +289,10 @@ export const products: Product[] = [
       href: "https://wa.me/5548991587232?text=Quero%20testar%20o%20CTCheck%20com%20uma%20viagem%20da%20minha%20transportadora.",
       label: "Testar com uma viagem de verdade",
     },
-    image: "/images/products/ctcheck/capa.webp",
-    portrait: "/images/products/ctcheck/vertical.webp",
-    alt: "Painel do CTCheck com as entregas de uma viagem e o aplicativo do motorista",
+    image: "/images/products/ctcheck/homem-computador-transportadora-app.webp",
+    thumb: "/images/products/ctcheck/capa.webp",
+    portrait: "/images/products/destaque-home/ctcheck-destaque.webp",
+    alt: "Homem usando o painel do CTCheck no notebook para acompanhar as entregas de uma viagem",
     gallery: [
       {
         src: "/images/products/ctcheck/painel.webp",

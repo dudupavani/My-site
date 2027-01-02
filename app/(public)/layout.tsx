@@ -26,7 +26,7 @@ const websiteSchema = {
 
 export default function PublicLayout({ children, productModal }: { children: ReactNode; productModal: ReactNode }) {
   return (
-    <div className="public-theme">
+    <div className="font-(family-name:--font-google-sans-flex) selection:bg-gold-600 selection:text-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}

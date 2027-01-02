@@ -3,10 +3,10 @@ import { HeroLight } from "@/src/modules/home/hero/HeroLight";
 import { HeroProducts } from "@/src/modules/home/hero/HeroProducts";
 import { HomeHeader } from "@/src/modules/home/hero/HomeHeader";
 import { contactLinks } from "@/src/modules/home/hero/links";
-import { wordmarkLetters, wordmarkViewBox } from "@/src/modules/home/hero/wordmark";
 import { InstagramIcon, LinkedInIcon } from "@/src/shared/ui/icons/SocialIcons";
 
 const portrait = "/images/me-hero.webp";
+const wordmark = "eduardopavani";
 
 const lines = [
   "left-[14%] animate-[line-in_1.6s_var(--ease-out-expo)_both] max-hero:hidden",
@@ -21,8 +21,8 @@ const socialLink =
 export function HeroSection() {
   return (
     // z-21: acima do .progressive-blur fixo da home, que cobriria o rodapé da hero.
-    <div className="relative z-21 bg-[#e5e1da] p-(--gap) [--gap:clamp(8px,0.75vw,14px)] [--pad:clamp(18px,3.9vw,72px)]">
-      <div className="relative isolate h-[calc(100svh-2*var(--gap))] min-h-160 overflow-hidden rounded-[clamp(18px,1.5vw,28px)] bg-ink bg-[radial-gradient(90%_80%_at_80%_20%,#6a5236,transparent_70%),radial-gradient(60%_70%_at_0_30%,#7c6443,transparent_70%)] text-cream **:focus-visible:outline-2 **:focus-visible:outline-offset-3 **:focus-visible:outline-gold-300 motion-reduce:**:animate-none! motion-reduce:**:transition-none!">
+    <div className="relative z-21 flex min-h-svh flex-col bg-gold-100 p-3 2xl:p-5">
+      <div className="relative isolate min-h-160 flex-1 overflow-hidden rounded-[clamp(18px,1.5vw,28px)] bg-ink bg-[radial-gradient(90%_80%_at_80%_20%,#6a5236,transparent_70%),radial-gradient(60%_70%_at_0_30%,#7c6443,transparent_70%)] text-cream **:focus-visible:outline-2 **:focus-visible:outline-offset-3 **:focus-visible:outline-gold-300 motion-reduce:**:animate-none! motion-reduce:**:transition-none!">
         <HeroLight portrait={portrait} />
         {/* O deslocamento de -51.5% precisa bater com PORTRAIT_SHIFT em HeroLight.tsx. */}
         <div
@@ -60,32 +60,34 @@ export function HeroSection() {
 
         <HomeHeader />
 
-        <div className="absolute inset-x-(--pad) bottom-[clamp(32px,4.6vh,60px)] max-hero:bottom-31">
-          <svg
-            viewBox={wordmarkViewBox}
-            role="img"
-            aria-label="eduardopavani"
-            className="block w-[min(100%,178vh)] overflow-visible fill-current [clip-path:inset(-2%_-1%_-1%)]"
-          >
-            {wordmarkLetters.map((letter, index) => (
-              <path
-                key={index}
-                d={letter}
-                fillRule="evenodd"
-                className="animate-[letter-in_1.25s_calc(250ms+var(--i)*38ms)_var(--ease-out-expo)_both]"
-                style={{ "--i": index } as CSSProperties}
-              />
-            ))}
-          </svg>
-          <h1 className="mt-[clamp(8px,1.4vh,20px)] max-w-[37em] animate-[rise-in_1.1s_800ms_var(--ease-out-expo)_both] text-[clamp(17px,1.48vw,28px)] leading-normal font-light text-pretty max-hero:mt-4 max-hero:text-[16.5px] max-hero:leading-[1.48]">
-            Concepção e estratégia de produtos digitais, integrando visão de negócio, design e
-            tecnologia com experiência de quem já empreendeu.
-          </h1>
+        <div className="absolute inset-x-5 md:inset-x-8 xl:inset-x-14 2xl:inset-x-18 bottom-[clamp(32px,4.6vh,60px)] max-hero:bottom-31">
+          <div className="@container w-[min(100%,178vh)]">
+            {/* Alinhado à esquerda, com folga à direita: o nome não ocupa a largura toda. */}
+            <p
+              aria-label={wordmark}
+              className="-ml-[0.02em] hero:mb-4 text-[13.85cqw] leading-none font-bold tracking-[-0.06em] whitespace-nowrap [clip-path:inset(-10%_-1%_-12%)]"
+            >
+              {[...wordmark].map((letter, index) => (
+                <span
+                  key={index}
+                  aria-hidden="true"
+                  className="inline-block animate-[letter-in_1.25s_calc(250ms+var(--i)*38ms)_var(--ease-out-expo)_both]"
+                  style={{ "--i": index } as CSSProperties}
+                >
+                  {letter}
+                </span>
+              ))}
+            </p>
+            <h1 className="mt-[clamp(8px,1.4vh,20px)] max-w-[37em] hero:mb-6 hero:max-w-[54cqw] animate-[rise-in_1.1s_800ms_var(--ease-out-expo)_both] text-[clamp(17px,1.48vw,28px)] leading-normal text-pretty max-hero:mt-4 max-hero:text-[16.5px] max-hero:leading-[1.48]">
+              Concepção e estratégia de produtos digitais, integrando visão de negócio, design e
+              tecnologia com experiência de quem já empreendeu.
+            </h1>
+          </div>
         </div>
 
         <HeroProducts />
 
-        <div className="absolute right-[calc(var(--pad)-10px)] bottom-[clamp(36px,5vh,64px)] flex animate-[rise-in_1s_1.2s_var(--ease-out-expo)_both] max-hero:hidden">
+        <div className="absolute right-2.5 md:right-5.5 xl:right-11.5 2xl:right-15.5 bottom-[clamp(36px,5vh,64px)] flex animate-[rise-in_1s_1.2s_var(--ease-out-expo)_both] max-hero:hidden">
           <a
             href={contactLinks.linkedin}
             target="_blank"

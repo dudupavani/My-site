@@ -22,7 +22,7 @@ export function HomeHeader() {
   const closeMenu = () => menu.current?.close();
 
   return (
-    <header className="absolute inset-x-0 top-0 z-1 flex animate-[rise-in_1s_500ms_var(--ease-out-expo)_both] items-center gap-[clamp(24px,2.9vw,56px)] px-(--pad) py-[clamp(18px,2.2vw,40px)] text-[clamp(15px,1.06vw,20px)]">
+    <header className="absolute inset-x-0 top-0 z-1 flex animate-[rise-in_1s_500ms_var(--ease-out-expo)_both] items-center gap-[clamp(24px,2.9vw,56px)] px-5 md:px-8 xl:px-14 2xl:px-18 py-[clamp(18px,2.2vw,40px)] text-[clamp(15px,1.06vw,20px)]">
       <Link href="/" aria-label="Eduardo Pavani, início">
         <img
           src="/images/symbol-white.svg"

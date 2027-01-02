@@ -73,7 +73,7 @@ export function PublicHeader({ variant }: PublicHeaderProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Entre em contato pelo WhatsApp"
-              className="text-white border border-transparent hover:bg-stone-900/20 transition-colors duration-300 p-2 rounded-lg bg-transparent"
+              className="text-white border border-transparent hover:bg-zinc-900/20 transition-colors duration-300 p-2 rounded-lg bg-transparent"
             >
               <WhatsAppIcon className="w-5 h-5" />
             </a>
@@ -82,7 +82,7 @@ export function PublicHeader({ variant }: PublicHeaderProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Visite meu perfil no LinkedIn"
-              className="text-white border border-transparent hover:bg-stone-900/20 transition-colors duration-300 p-2 rounded-lg bg-transparent"
+              className="text-white border border-transparent hover:bg-zinc-900/20 transition-colors duration-300 p-2 rounded-lg bg-transparent"
             >
               <LinkedInIcon className="w-5 h-5" />
             </a>
@@ -91,7 +91,7 @@ export function PublicHeader({ variant }: PublicHeaderProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Visite meu perfil no Instagram"
-              className="text-white border border-transparent hover:bg-stone-900/20 transition-colors duration-300 p-2 rounded-lg bg-transparent"
+              className="text-white border border-transparent hover:bg-zinc-900/20 transition-colors duration-300 p-2 rounded-lg bg-transparent"
             >
               <InstagramIcon className="w-5 h-5" />
             </a>
@@ -104,7 +104,7 @@ export function PublicHeader({ variant }: PublicHeaderProps) {
           aria-expanded={isMenuOpen}
           aria-controls="mobile-navigation"
           onClick={() => setIsMenuOpen((prev) => !prev)}
-          className="md:hidden inline-flex items-center justify-center rounded-sm text-stone-100 p-2  backdrop-blur-sm transition-colors hover:bg-black/40"
+          className="md:hidden inline-flex items-center justify-center rounded-sm text-zinc-100 p-2  backdrop-blur-sm transition-colors hover:bg-black/40"
         >
           {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
@@ -138,7 +138,7 @@ export function PublicHeader({ variant }: PublicHeaderProps) {
               type="button"
               aria-label="Fechar menu"
               onClick={() => setIsMenuOpen(false)}
-              className="inline-flex items-center justify-center text-stone-100 p-2 backdrop-blur-sm transition-colors hover:bg-black/40"
+              className="inline-flex items-center justify-center text-zinc-100 p-2 backdrop-blur-sm transition-colors hover:bg-black/40"
             >
               <X className="h-6 w-6" />
             </button>
@@ -146,12 +146,12 @@ export function PublicHeader({ variant }: PublicHeaderProps) {
 
           <nav
             aria-label="Navegação principal mobile"
-            className="mt-20 flex flex-col items-start gap-8 pl-10 text-stone-100 text-3xl font-light"
+            className="mt-20 flex flex-col items-start gap-8 pl-10 text-zinc-100 text-3xl font-light"
           >
             <Link
               href="/"
               onClick={() => setIsMenuOpen(false)}
-              className={`transition-all duration-500 hover:text-stone-300 ${
+              className={`transition-all duration-500 hover:text-zinc-300 ${
                 isMenuOpen ? "translate-y-0 opacity-100 delay-150" : "translate-y-4 opacity-0"
               }`}
             >
@@ -161,7 +161,7 @@ export function PublicHeader({ variant }: PublicHeaderProps) {
             <Link
               href="/trajetoria"
               onClick={() => setIsMenuOpen(false)}
-              className={`transition-all duration-500 hover:text-stone-300 ${
+              className={`transition-all duration-500 hover:text-zinc-300 ${
                 isMenuOpen ? "translate-y-0 opacity-100 delay-200" : "translate-y-4 opacity-0"
               }`}
             >
@@ -170,7 +170,7 @@ export function PublicHeader({ variant }: PublicHeaderProps) {
             <Link
               href="/cases"
               onClick={() => setIsMenuOpen(false)}
-              className={`transition-all duration-500 hover:text-stone-300 ${
+              className={`transition-all duration-500 hover:text-zinc-300 ${
                 isMenuOpen ? "translate-y-0 opacity-100 delay-250" : "translate-y-4 opacity-0"
               }`}
             >
@@ -179,7 +179,7 @@ export function PublicHeader({ variant }: PublicHeaderProps) {
             <Link
               href="/formacao"
               onClick={() => setIsMenuOpen(false)}
-              className={`transition-all duration-500 hover:text-stone-300 ${
+              className={`transition-all duration-500 hover:text-zinc-300 ${
                 isMenuOpen ? "translate-y-0 opacity-100 delay-300" : "translate-y-4 opacity-0"
               }`}
             >
@@ -188,7 +188,7 @@ export function PublicHeader({ variant }: PublicHeaderProps) {
             <Link
               href="/blog"
               onClick={() => setIsMenuOpen(false)}
-              className={`transition-all duration-500 hover:text-stone-300 ${
+              className={`transition-all duration-500 hover:text-zinc-300 ${
                 isMenuOpen ? "translate-y-0 opacity-100 delay-350" : "translate-y-4 opacity-0"
               }`}
             >
@@ -206,7 +206,7 @@ export function PublicHeader({ variant }: PublicHeaderProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Visite meu perfil no LinkedIn"
-              className="text-white hover:border-stone-400 transition-colors duration-300 p-3 rounded-lg "
+              className="text-white hover:border-zinc-400 transition-colors duration-300 p-3 rounded-lg "
             >
               <LinkedInIcon className="w-6 h-6" />
             </a>
@@ -215,7 +215,7 @@ export function PublicHeader({ variant }: PublicHeaderProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Visite meu perfil no Instagram"
-              className="text-white hover:border-stone-400 transition-colors duration-300 p-3 rounded-lg"
+              className="text-white hover:border-zinc-400 transition-colors duration-300 p-3 rounded-lg"
             >
               <InstagramIcon className="w-6 h-6" />
             </a>
@@ -224,7 +224,7 @@ export function PublicHeader({ variant }: PublicHeaderProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Entre em contato pelo WhatsApp"
-              className="text-white hover:border-stone-400 transition-colors duration-300 p-3 rounded-lg"
+              className="text-white hover:border-zinc-400 transition-colors duration-300 p-3 rounded-lg"
             >
               <WhatsAppIcon className="w-6 h-6" />
             </a>

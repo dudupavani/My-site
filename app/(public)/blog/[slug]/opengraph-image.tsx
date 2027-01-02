@@ -80,12 +80,12 @@ export default async function OpenGraphImage({ params }: Props) {
               alignItems: "center",
               gap: 14,
               fontSize: 24,
-              color: "#93c5fd",
+              color: "#e3c995",
               letterSpacing: "0.08em",
               textTransform: "uppercase",
             }}>
             <span>Blog</span>
-            <span style={{ color: "#60a5fa" }}>|</span>
+            <span style={{ color: "#c4af81" }}>|</span>
             <span>Eduardo Pavani</span>
           </div>
 

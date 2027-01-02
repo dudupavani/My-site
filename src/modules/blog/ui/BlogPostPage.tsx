@@ -8,6 +8,35 @@ type BlogPostPageProps = {
   relatedPosts: BlogRelatedPost[];
 };
 
+// Estilos do HTML que vem do editor (CKEditor), aplicados a partir do container.
+const postContentClassName = [
+  "font-(family-name:--font-lexend) text-lg sm:text-xl",
+  // Texto corrido
+  "[&_:is(p,ul,ol)]:font-light [&_:is(p,ul,ol)]:leading-8 sm:[&_:is(p,ul,ol)]:leading-9 [&_:is(p,ul,ol)]:text-zinc-200",
+  "[&_p]:mt-0 [&_p]:mb-6",
+  "[&_a]:text-gold-400 [&_a]:underline-offset-3 [&_a:hover]:overline",
+  // Títulos
+  "[&_:is(h2,h3,h4,h5,h6)]:font-(family-name:--font-google-sans-flex) [&_:is(h2,h3,h4,h5,h6)]:font-medium [&_:is(h2,h3,h4,h5,h6)]:text-zinc-100",
+  "[&_h2]:mt-13 [&_h2]:mb-8 [&_h2]:text-2xl sm:[&_h2]:text-3xl md:[&_h2]:text-4xl",
+  "[&_h3]:mt-13 [&_h3]:mb-8 [&_h3]:text-xl sm:[&_h3]:text-2xl md:[&_h3]:text-3xl",
+  "[&_h4]:mt-12 [&_h4]:mb-5 [&_h4]:text-lg md:[&_h4]:text-2xl",
+  "[&_h5]:text-base md:[&_h5]:text-xl",
+  "[&_h6]:text-base md:[&_h6]:text-lg",
+  "[&_:is(h2,h3,h4,h5,h6)]:leading-snug",
+  // Listas
+  "[&_:is(ul,ol)]:list-outside [&_:is(ul,ol)]:pl-6 [&_:is(ul,ol)]:mb-4 [&_li]:mb-1",
+  "[&_ul]:list-disc [&_ul_ul]:list-[circle] [&_ul_ul_ul]:list-[square]",
+  "[&_ol]:list-decimal [&_ol_ol]:list-[lower-alpha]",
+  // Citação
+  "[&_blockquote]:ml-0 [&_blockquote]:border-l-3 [&_blockquote]:border-gold-400 [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-zinc-300",
+  // Código
+  "[&_pre]:mb-5 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:px-5 [&_pre]:py-4 [&_pre]:text-sm",
+  "[&_code]:rounded-sm [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-sm [&_pre_code]:bg-transparent [&_pre_code]:p-0",
+  // Imagem e divisor
+  "[&_img]:my-4 [&_img]:max-w-full [&_img]:rounded-lg",
+  "[&_hr]:my-8 [&_hr]:border-0 [&_hr]:border-t [&_hr]:border-zinc-700",
+].join(" ");
+
 export function BlogPostPage({ post, relatedPosts }: BlogPostPageProps) {
   return (
     <div className="min-h-screen bg-zinc-900 text-white">
@@ -60,7 +89,7 @@ export function BlogPostPage({ post, relatedPosts }: BlogPostPageProps) {
 
           {/* Content */}
           <div
-            className="prose-blog max-w-3xl mx-auto"
+            className={`max-w-3xl mx-auto ${postContentClassName}`}
             dangerouslySetInnerHTML={{ __html: post.contentHtml }}
           />
 

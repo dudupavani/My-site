@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { products } from "@/src/modules/products/catalog";
+import { Badge } from "@/src/shared/ui/primitives/Badge";
 
 function track(event: string, product?: string) {
   const target = window as Window & { dataLayer?: Record<string, unknown>[] };
@@ -30,25 +31,28 @@ export function ProductsSection() {
       id="produtos"
       ref={section}
       aria-labelledby="products-title"
-      className="-mb-px bg-zinc-950 px-6 pt-20 pb-px text-white sm:pt-28"
+      className="bg-zinc-900 px-4 py-20 text-white sm:py-28"
     >
-      <div className="mx-auto max-w-6xl 2xl:max-w-7xl">
+      <div className="mx-auto max-w-[1900px] 2xl:max-w-7xl">
         <h2
           id="products-title"
-          className="text-4xl leading-[1.2] font-extralight tracking-tight sm:text-5xl 2xl:text-6xl"
+          className="text-4xl leading-[1.2] font-semibold text-white tracking-tight sm:text-5xl mx-auto text-center"
         >
-          Produtos que criei
+          Meus produtos
         </h2>
-        <ul className="mt-10 grid gap-x-8 gap-y-12 sm:mt-14 md:grid-cols-2 md:gap-y-16">
+        <ul className="mt-10 grid gap-x-8 gap-y-4 sm:mt-14 md:grid-cols-2 md:gap-6">
           {products.map((product) => (
             <li key={product.slug}>
               <Link
                 href={`/produtos/${product.slug}`}
                 scroll={false}
                 onClick={() => track("product_open", product.slug)}
-                className="group block rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-gold-300"
+                className="group block rounded-3xl focus-visible:outline-2 p-3 bg-zinc-950/50 focus-visible:outline-offset-8 focus-visible:outline-gold-300"
               >
-                <div className="relative aspect-[16/10] overflow-hidden rounded-3xl bg-[#17120d]">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-zinc-950">
+                  <Badge variant="gold-light" size="sm" className="absolute bottom-4 right-4 z-10">
+                    {product.category}
+                  </Badge>
                   <Image
                     src={product.thumb ?? product.image}
                     alt=""
@@ -57,19 +61,18 @@ export function ProductsSection() {
                     className="object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-out motion-safe:group-hover:scale-[1.025]"
                   />
                 </div>
-                <div className="mt-6 flex items-start justify-between gap-4">
-                  <h3 className="text-2xl font-medium lg:text-3xl">{product.name}</h3>
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="size-7 shrink-0 text-zinc-600 transition-colors group-hover:text-gold-400"
-                  />
+                <div className="px-3 pt-6 pb-4">
+                  <div className="flex items-start justify-between gap-4">
+                    <h3 className="text-xl font-medium lg:text-2xl">{product.name}</h3>
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="size-7 shrink-0 text-zinc-600 transition-colors group-hover:text-gold-400"
+                    />
+                  </div>
+                  <p className="mt-1 max-w-[44ch] text-base text-pretty text-zinc-400">
+                    {product.promise}
+                  </p>
                 </div>
-                <p className="mt-2 max-w-[44ch] text-base text-pretty text-zinc-400 sm:text-lg">
-                  {product.promise}
-                </p>
-                <p className="mt-3 text-sm text-gold-400">
-                  {product.category} · {product.status}
-                </p>
               </Link>
             </li>
           ))}
